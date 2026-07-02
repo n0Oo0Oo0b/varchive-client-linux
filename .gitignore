@@ -1,0 +1,7 @@
+__pycache__/
+__marimo__/
+
+.direnv/
+.envrc
+
+account.txt
