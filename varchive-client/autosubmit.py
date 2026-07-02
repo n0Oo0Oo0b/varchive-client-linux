@@ -44,7 +44,7 @@ class VArchiveAutoSubmitter(FileSystemEventHandler):
 
 
 if __name__ == "__main__":
-    path_to_watch = "/home/danielgu/.local/share/Steam/userdata/1261357077/760/remote/960170/screenshots"
+    path_to_watch = "~/.local/share/Steam/userdata/1261357077/760/remote/960170/screenshots"
 
     with open("account.txt") as f:
         userNo, token = f.read().strip().split()
