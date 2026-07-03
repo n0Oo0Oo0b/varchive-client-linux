@@ -8,9 +8,9 @@ import requests
 _data: pl.DataFrame | None = None
 
 SONGS_JSON_URL = "https://v-archive.net/db/v2/songs.json"
-SONGS_JSON_PATH = Path("data/songs.json")
+DATA_PATH = Path("data/")
 
-def get_song_data(use_cached: bool = False, save_file: Path = SONGS_JSON_PATH) -> pl.DataFrame:
+def get_song_data(use_cached: bool = False, save_file: Path = DATA_PATH / "songs.json") -> pl.DataFrame:
     global _data
 
     if _data is not None:
@@ -20,14 +20,14 @@ def get_song_data(use_cached: bool = False, save_file: Path = SONGS_JSON_PATH) -
         logging.info(f"Loading songs.json from file: {save_file}")
         with open(save_file) as f:
             raw = json.load(f)
-        _data = pl.from_dict(raw)
+        _data = pl.from_dicts(raw)
     else:
         logging.info(f"Requesting songs.json file from v-archive.net")
         raw = requests.get(SONGS_JSON_URL).json()
         save_file.parent.mkdir(exist_ok=True)
         with open(save_file, "w") as f:
             json.dump(raw, f)
-        _data = pl.from_dict(raw)
+        _data = pl.from_dicts(raw)
 
     logging.info("Songs.json successfully loaded")
 
