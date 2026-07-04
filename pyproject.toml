@@ -13,3 +13,12 @@ dependencies = [
     "requests>=2.34.2",
     "watchdog>=6.0.0",
 ]
+
+[tool.setuptools]
+packages = ["varchive_client"]
+
+[tool.setuptools.package-data]
+varchive_client = ["assets/**/*"]
+
+[project.scripts]
+varchive_client = "varchive_client.cli:main"

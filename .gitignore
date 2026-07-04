@@ -1,8 +1,8 @@
 __pycache__/
 __marimo__/
 
+build/
+varchive_client_linux.egg-info/
+
 .direnv/
 .envrc
-
-account.txt
-data/
