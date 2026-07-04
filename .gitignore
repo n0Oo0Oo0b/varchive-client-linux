@@ -1,6 +1,7 @@
 __pycache__/
 __marimo__/
 
+dist/
 build/
 varchive_client_linux.egg-info/
 

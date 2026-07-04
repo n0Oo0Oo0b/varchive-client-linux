@@ -1,26 +1,43 @@
-# varchive-client-linux
+# V-Archive linux client
+
+> Disclaimer: this project is not affiliated with nor endorsed by the original creator of V-Archive.
 
 Linux client for [https://v-archive.net/](https://v-archive.net/)
 
 ## Requirements
 
-- uv with python >= 3.14
 - [Tesseract](https://tesseract-ocr.github.io/tessdoc/Installation.html), including the Korean language pack (`tesseract-ocr-kor`)
 
-## How to run
+## How to use
 
-Save your `account.txt` file from [v-archive](https://v-archive.net/mypage) to the project directory.
+> NOTE: currently only song select and results screen screenshots in 1440p are supported.
 
-Install dependencies:
+- Install with `pip install varchive-client-linux`
+- Download your account.txt file to: `~/.config/varchive_client/account.txt`
+- To upload specific screenshot(s): `varchive_client screenshot1.jpg screenshot2.jpg ...`
+- To automatically submit screenshots from Steam: `varchive_client --watch`
 
-```sh
-> uv sync
+## Command-line arguments
+
 ```
+usage: varchive_client [-h] [--account ACCOUNT] [--watch] [--watch-dir WATCH_DIR] [--ignore-cache] [--dry-run]
+                       [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}]
+                       [FILE ...]
 
-Run the file watcher:
+Extract and submit DJMAX RESPECT V screenshots to v-archive.
 
-```sh
-> uv run python varchive-client/autosubmit.py
+positional arguments:
+  FILE                  screenshot files to submit, or '-' to read file paths from stdin
+
+options:
+  -h, --help            show this help message and exit
+  --account ACCOUNT     path to account.txt (default: /home/danielgu/.config/varchive_client/account.txt)
+  --watch               watch and autosubmit files from the Steam screenshot library
+  --watch-dir WATCH_DIR
+                        watch and autosubmit files from a custom directory
+  --ignore-cache, --ignore-cached-songs
+                        ignore cached songs.json and fetch fresh song data
+  --dry-run             detect scores without submitting them
+  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}
+                        logging verbosity (default: WARNING)
 ```
-
-You're ready to go! Take screenshots in-game and they will be automatically uploaded.
