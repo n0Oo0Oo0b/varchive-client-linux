@@ -10,12 +10,17 @@ Linux client for [https://v-archive.net/](https://v-archive.net/)
 
 ## How to use
 
-> NOTE: currently only song select and results screen screenshots in 1440p are supported.
+> NOTE: currently only 1440p screenshots from the following are supported:
+> - Song select menu in freestyle
+> - Freestyle result screen
+> - Ladder game end screen
+> - Ladder history screen
 
 - Install with `pip install varchive-client-linux`
 - Download your account.txt file to: `~/.config/varchive_client/account.txt`
 - To upload specific screenshot(s): `varchive_client screenshot1.jpg screenshot2.jpg ...`
 - To automatically submit screenshots from Steam: `varchive_client --watch`
+    - If you want to watch a different path, use `varchive_client --watch-dir DIRECTORY`
 
 ## Command-line arguments
 
