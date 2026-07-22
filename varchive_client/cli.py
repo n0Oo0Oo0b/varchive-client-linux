@@ -21,7 +21,7 @@ DEFAULT_ACCOUNT_PATH = config_base / "varchive_client" / "account.txt"
 
 DEFAULT_ACCOUNT_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-DEFAULT_WATCH_DIR = Path("~/.local/share/Steam/userdata/1261357077/760/remote/960170/screenshots")
+DEFAULT_WATCH_DIR = Path.home() / ".local/share/Steam/userdata/1261357077/760/remote/960170/screenshots"
 
 
 def build_parser() -> argparse.ArgumentParser:
