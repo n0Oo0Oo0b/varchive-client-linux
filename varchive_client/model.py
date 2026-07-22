@@ -12,6 +12,9 @@ from varchive_client.song_data import get_song_data
 logger = logging.getLogger(__name__)
 
 
+type PatternKind = Literal["NORMAL", "HARD", "MAXIMUM", "SC"]
+
+
 @dataclass(slots=True)
 class AccountAuth:
     user_no: int
@@ -36,7 +39,7 @@ class AccountAuth:
 class PlayResult:
     name: str
     button: Literal[4, 5, 6, 8]
-    pattern: Literal["NORMAL", "HARD", "MAXIMUM", "SC"]
+    pattern: PatternKind
     score: float
     max_combo: bool
     composer: str | None = None
